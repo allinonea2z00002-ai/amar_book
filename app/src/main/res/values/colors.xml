@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="amarboi_green">#177a5b</color>
+    <color name="amarboi_green_deep">#0f5c44</color>
+    <color name="amarboi_cream">#f6f1e7</color>
+    <color name="amarboi_card">#fffdf8</color>
+    <color name="amarboi_ink">#22312a</color>
+    <color name="amarboi_amber">#d9932c</color>
+</resources>

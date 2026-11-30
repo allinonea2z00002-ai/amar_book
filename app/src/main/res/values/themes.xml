@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AmarBoi" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#177a5b</item>
+        <item name="colorPrimaryDark">#0f5c44</item>
+        <item name="colorAccent">#177a5b</item>
+        <item name="android:windowBackground">#f6f1e7</item>
+        <item name="android:statusBarColor">#f6f1e7</item>
+    </style>
+</resources>
