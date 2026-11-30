@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 import androidx.room.Room
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -217,7 +218,7 @@ class AmarBoiRepository(private val context: Context) {
     suspend fun exportBackup(uri: Uri): Boolean {
         return try {
             val booksArr = JSONArray()
-            kotlinx.coroutines.flow.first(db.bookDao().getAllBooks()).forEach { b ->
+            db.bookDao().getAllBooks().first().forEach { b ->
                 booksArr.put(
                     JSONObject().apply {
                         put("title", b.title); put("author", b.author)
@@ -233,17 +234,17 @@ class AmarBoiRepository(private val context: Context) {
             root.put("version", 1)
             root.put("books", booksArr)
             val foldersArr = JSONArray()
-            kotlinx.coroutines.flow.first(db.folderDao().getAllFolders()).forEach { f ->
+            db.folderDao().getAllFolders().first().forEach { f ->
                 foldersArr.put(JSONObject().apply { put("id", f.id); put("name", f.name) })
             }
             root.put("folders", foldersArr)
             val catsArr = JSONArray()
-            kotlinx.coroutines.flow.first(db.categoryDao().getAllCategories()).forEach { c ->
+            db.categoryDao().getAllCategories().first().forEach { c ->
                 catsArr.put(JSONObject().apply { put("name", c.name); put("color", c.color) })
             }
             root.put("categories", catsArr)
             val statsArr = JSONArray()
-            kotlinx.coroutines.flow.first(db.dailyStatDao().getAll()).forEach { s ->
+            db.dailyStatDao().getAll().first().forEach { s ->
                 statsArr.put(
                     JSONObject().apply {
                         put("day", s.day); put("minutes", s.minutes); put("pagesRead", s.pagesRead)
