@@ -1,5 +1,6 @@
 package com.amarboi.app.ui
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -87,6 +88,7 @@ private fun darken(hex: Long): Long {
     return (0xFF000000L) or (r shl 16) or (g shl 8) or b
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BookCard(
     book: BookEntity,
