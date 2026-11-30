@@ -66,19 +66,3 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
-
-// Fonts live at the repo root (binary files cannot be pushed via the API,
-// so they were uploaded there on GitHub web). Copy them into res/font
-// before resources are merged, so R.font.hind_siliguri_* resolves.
-tasks.named("preBuild") {
-    doLast {
-        val fontDir = file("src/main/res/font")
-        fontDir.mkdirs()
-        listOf("regular", "medium", "semibold", "bold").forEach { weight ->
-            val src = rootProject.file("hind_siliguri_$weight.ttf")
-            if (src.exists()) {
-                src.copyTo(java.io.File(fontDir, "hind_siliguri_$weight.ttf"), overwrite = true)
-            }
-        }
-    }
-}
