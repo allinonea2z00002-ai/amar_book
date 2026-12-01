@@ -83,14 +83,14 @@ fun SettingsScreen(vm: AmarBoiViewModel) {
         SettingRow("অ্যাপের থিম") {
             Row {
                 listOf("system" to "সিস্টেম", "light" to "হালকা", "dark" to "অন্ধকার").forEach { (v, label) ->
-                    SegButton(label, vm.darkMode == v) { vm.setDarkMode(v) }
+                    SegButton(label, vm.darkMode == v) { vm.updateDarkMode(v) }
                 }
             }
         }
         SettingRow("রিডারের ডিফল্ট থিম") {
             Row {
                 listOf("white" to "সাদা", "sepia" to "সেপিয়া", "night" to "রাত").forEach { (v, label) ->
-                    SegButton(label, vm.readerTheme == v) { vm.setReaderTheme(v) }
+                    SegButton(label, vm.readerTheme == v) { vm.updateReaderTheme(v) }
                 }
             }
         }

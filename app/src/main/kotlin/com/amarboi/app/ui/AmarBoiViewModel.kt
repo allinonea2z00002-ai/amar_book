@@ -149,7 +149,7 @@ class AmarBoiViewModel(app: Application) : AndroidViewModel(app) {
         repo.goalMinutes = minutes
     }
 
-    fun setReaderTheme(theme: String) {
+    fun updateReaderTheme(theme: String) {
         readerTheme = theme
         repo.readerTheme = theme
     }
@@ -159,7 +159,7 @@ class AmarBoiViewModel(app: Application) : AndroidViewModel(app) {
         repo.soundEnabled = enabled
     }
 
-    fun setDarkMode(mode: String) {
+    fun updateDarkMode(mode: String) {
         darkMode = mode
         repo.darkMode = mode
     }

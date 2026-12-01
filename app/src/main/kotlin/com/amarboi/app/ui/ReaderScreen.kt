@@ -332,7 +332,7 @@ fun ReaderScreen(
     if (showSettings) {
         ReaderSettingsSheet(
             theme = theme,
-            onThemeChange = { theme = it; vm.setReaderTheme(it) },
+            onThemeChange = { theme = it; vm.updateReaderTheme(it) },
             zoom = zoom,
             onZoomChange = { zoom = it },
             onZoomFinished = { renderZoom = zoom },
